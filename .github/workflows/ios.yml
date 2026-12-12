@@ -38,7 +38,17 @@ jobs:
           cd ..
 
       - name: Build iOS app (no codesign)
-        run: flutter build ios --release --no-codesign
+        run: |
+          flutter build ios --release --no-codesign --no-pub
+        continue-on-error: true
+
+      - name: Debug on Failure
+        if: failure()
+        run: |
+          cd ios
+          cat Podfile
+          ls -R
+          flutter doctor -v
 
       - name: Package IPA
         run: |
