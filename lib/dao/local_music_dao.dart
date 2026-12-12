@@ -28,7 +28,7 @@ class LocalMusicDao {
   /// On iOS, these files are then copied to the app's documents directory.
   Future<List<File>> pickAudioFiles() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.audio,
         allowMultiple: true,
       );

@@ -654,7 +654,7 @@ class BackupDao {
   /// internal backup directory, and triggers a restore.
   static Future<bool> importBackup() async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.any,
       );
       if (result == null || result.files.isEmpty || result.files.first.path == null) return false;

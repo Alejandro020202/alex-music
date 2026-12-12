@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 
 import '../app/apple_music_theme.dart';
 import '../controller/download_controller.dart';
@@ -216,7 +217,7 @@ class _SettingsViewState extends State<SettingsView> {
     if (ok && mounted) {
       HapticFeedback.heavyImpact();
       _loadBackupStatus();
-      widget.profiles.loadProfiles(); // Refresh UI
+      widget.profiles.init(); // Refresh UI
     }
   }
 
