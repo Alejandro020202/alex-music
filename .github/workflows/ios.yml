@@ -33,14 +33,20 @@ jobs:
 
       - name: Build iOS app (no codesign)
         run: |
-          flutter build ios --release --no-codesign
+          flutter build ipa --release --no-codesign
 
       - name: Package IPA
         run: |
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/
+          # Search for Runner.app in build/ios directory to be path-agnostic
+          APP_PATH=$(find build/ios -name "Runner.app" -type d | head -n 1)
+          if [ -z "$APP_PATH" ]; then
+            echo "Error: Runner.app not found"
+            exit 1
+          fi
+          cp -R "$APP_PATH" Payload/
           zip -qry "alex-music-v$VERSION.ipa" Payload
           ls -lh "alex-music-v$VERSION.ipa"
 
