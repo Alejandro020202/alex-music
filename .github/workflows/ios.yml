@@ -33,9 +33,7 @@ jobs:
 
       - name: Install CocoaPods
         run: |
-          cd ios
-          pod install
-          cd ..
+          pod install --project-directory=ios
 
       - name: Build iOS app (no codesign)
         run: |
@@ -45,7 +43,6 @@ jobs:
       - name: Debug on Failure
         if: failure()
         run: |
-          cd ios
           ls -R
           flutter doctor -v
 
