@@ -33,40 +33,44 @@ jobs:
 
       - name: Install CocoaPods
         run: |
-          cd ios
+          cd Apolo-Music-1.0.6/ios
           pod install
-          cd ..
+          cd ../..
 
       - name: Build iOS app (no codesign)
         run: |
+          cd Apolo-Music-1.0.6
           flutter build ios --release --no-codesign --no-pub
         continue-on-error: true
 
       - name: Debug on Failure
         if: failure()
         run: |
-          cd ios
-          cat Podfile
+          cd Apolo-Music-1.0.6/ios
           ls -R
           flutter doctor -v
 
       - name: Package IPA
         run: |
+          cd Apolo-Music-1.0.6
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
-          zip -qry "alex-music-v$VERSION.ipa" Payload
+          zip -qry "../alex-music-v$VERSION.ipa" Payload
+          cd ..
           ls -lh "alex-music-v$VERSION.ipa"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: alex-music-v${{ env.VERSION }}-ios
-          path: alex-music-v$VERSION.ipa
+          path: alex-music-v*.ipa
 
       - name: Attach to release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" "alex-music-v$VERSION.ipa" --clobber
+        run: |
+          VERSION=$(grep '^version:' Apolo-Music-1.0.6/pubspec.yaml | sed 's/version: *//; s/+.*//')
+          gh release upload "${{ github.event.release.tag_name }}" "alex-music-v$VERSION.ipa" --clobber
