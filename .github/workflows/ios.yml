@@ -33,18 +33,13 @@ jobs:
 
       - name: Install CocoaPods
         run: |
-          pod install --project-directory=ios
+          cd ios
+          pod install
+          cd ..
 
       - name: Build iOS app (no codesign)
         run: |
           flutter build ios --release --no-codesign --no-pub
-        continue-on-error: true
-
-      - name: Debug on Failure
-        if: failure()
-        run: |
-          ls -R
-          flutter doctor -v
 
       - name: Package IPA
         run: |
