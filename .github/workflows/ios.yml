@@ -32,10 +32,8 @@ jobs:
         run: flutter pub get
 
       - name: Install CocoaPods
-        run: |
-          cd ios
-          pod install
-          cd ..
+        working-directory: ios
+        run: pod install
 
       - name: Build iOS app (no codesign)
         run: |
